@@ -314,9 +314,18 @@ def main() -> int:
         keep = set(args.only.split(","))
         cats = [c for c in cats if c["key"] in keep]
 
+    import os
+    key = "" if args.offline else os.environ.get("GENRANK_API_KEY", "")
+    if not args.offline and not key:
+        message = "GENRANK_API_KEY 환경변수가 없습니다."
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            # GitHub Actions에서 저장소 비밀값이 아직 없을 때: 빨간 실패 대신 건너뜀으로 남깁니다.
+            print(message + " 저장소 비밀값(Settings > Secrets and variables > Actions)이 설정되지 않아 이번 갱신을 건너뜁니다.")
+            return 0
+        raise GenRankError(message + " https://www.genrank.com/api-key 에서 발급받아 환경변수로 넣어 주세요.")
+
     client = GenRankClient(
-        key="" if args.offline else __import__("os").environ.get("GENRANK_API_KEY", ""),
-        cache_dir=Path(args.cache), language="ko", refresh=args.refresh,
+        key=key, cache_dir=Path(args.cache), language="ko", refresh=args.refresh,
         budget=args.max_fetch or None, offline=args.offline,
     )
 

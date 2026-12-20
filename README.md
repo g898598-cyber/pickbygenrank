@@ -109,8 +109,9 @@ python3 -m unittest discover -s tests
 
 `.github/workflows/refresh-data.yml`이 매주 월요일 07:00(KST)에 `scripts/build_data.py --refresh`를 돌려 새 측정 주 데이터를 받고, 바뀐 `docs/data/`를 커밋합니다.
 
-- 저장소 비밀값 **`GENRANK_API_KEY`** 를 GitHub → Settings → Secrets and variables → Actions 에 넣어야 합니다 (이미 설정돼 있음).
-- 수동 실행: Actions 탭 → **GenRank 데이터 주간 갱신** → *Run workflow*.
+- 자동 갱신에는 저장소 비밀값 **`GENRANK_API_KEY`** (GitHub → Settings → Secrets and variables → Actions → *New repository secret*)가 필요합니다. 비밀값이 아직 없으면 워크플로는 실패하지 않고 “건너뜀” 안내만 남기고 정상 종료합니다.
+- 수동 실행: Actions 탭 → **GenRank 데이터 주간 갱신** → *Run workflow*. 비밀값을 넣은 뒤 이 버튼으로 바로 시험 실행할 수 있습니다.
+- 비밀값 없이도 사이트는 저장소에 커밋된 이번 주 스냅샷으로 동작하며, `python3 scripts/build_data.py`로 언제든 다시 만들 수 있습니다.
 
 ### 보안
 
@@ -154,7 +155,7 @@ pickbygenrank/
 - **오류 처리**: 홈·판독서 모두 로딩 스켈레톤 → 실패 시 “불러오지 못했어요 + 다시 시도”, 없는 카테고리는 안내 + 홈 링크, 검색 결과 0건 안내, 상위 15개 밖이거나 언급이 없는 AI는 ‘언급 없음’으로 표시.
 - **접근성**: 44px 이상 터치 영역, 키보드 포커스 링, `aria-expanded`/`aria-live`, 색만으로 구분하지 않고 이름·숫자를 함께 표시, `prefers-reduced-motion`.
 - **정확성**: 지난주 비교는 같은 방법론 주 안에서만, 방법론 주 버전이 바뀌면 흐름 그래프를 끊고, 표본이 적은 카테고리에는 경고 배지.
-- **테스트**: 지표 경계값(75/50, ±5%p, 표본 12)과 실제 빌드 데이터 60개 전수를 20개 시험으로 검증.
+- **테스트**: 지표 경계값(75/50, ±5%p, 표본 12)과 실제 빌드 데이터 60개 전수와 비밀값 없이 실행될 때의 동작까지 22개 시험으로 검증.
 
 ---
 

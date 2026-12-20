@@ -1,6 +1,8 @@
 """Integrity checks on the built static data (docs/data) and secret hygiene."""
 import json
+import os
 import re
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -120,6 +122,27 @@ class TestBuiltData(unittest.TestCase):
             if p.exists():
                 text = p.read_text(encoding="utf-8", errors="ignore")
                 self.assertIsNone(pat.search(text), p)
+
+
+class TestBuildGuard(unittest.TestCase):
+    def _run(self, env_extra):
+        env = {k: v for k, v in os.environ.items() if k != "GENRANK_API_KEY"}
+        env.update(env_extra)
+        return subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "build_data.py"), "--fetch-only"],
+            env=env, capture_output=True, text=True, cwd=str(ROOT), timeout=60,
+        )
+
+    def test_ci_without_secret_skips_cleanly(self):
+        r = self._run({"GITHUB_ACTIONS": "true"})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("건너뜁니다", r.stdout)
+        self.assertNotIn("grk_", r.stdout + r.stderr)
+
+    def test_local_without_key_explains(self):
+        r = self._run({})
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("GENRANK_API_KEY", r.stderr)
 
 
 if __name__ == "__main__":
