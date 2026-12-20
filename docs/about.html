@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>읽는 법 · 데이터 출처 — PickByGenRank</title>
+  <meta name="description" content="PickByGenRank의 합의 지수, 글로벌·한국 AI 격차, 주차별 순위 변화가 어떻게 계산되는지, 어떤 GenRank.com API를 쓰고 어떻게 캐싱하는지 설명합니다.">
+  <meta name="theme-color" content="#f4f0e6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317453d'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='%23fffdf8'%3E6%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="PickByGenRank 홈">
+        <span class="brand-mark" aria-hidden="true">6</span>
+        <span>PickByGenRank<small>AI 6인 합의 판독기</small></span>
+      </a>
+      <nav aria-label="안내">
+        <a href="about.html" aria-current="page">읽는 법</a>
+        <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <div class="weekstrip">
+      <span data-week>측정 주 불러오는 중…</span>
+      <span class="src">출처: GenRank.com</span>
+    </div>
+  </header>
+
+  <main class="narrow">
+    <a class="backlink" href="index.html">← 전체 판독으로</a>
+    <article class="prose">
+      <h1>이 판독, 이렇게 읽습니다</h1>
+      <p>PickByGenRank(픽바이젠랭크)는 <strong>외식·교육·장난감·육아·여행·생활 서비스를 고를 때, 6개 AI가 같은 질문에 서로 다른 추천을 내놓아 결정을 못 내리는 부모와 소비자</strong>를 위한 ‘AI 6인 합의 판독기’입니다.</p>
+
+      <h2>무엇을 보여 주나</h2>
+      <ul>
+        <li><strong>합의 지수(0~100)</strong> — 6개 AI(ChatGPT, Claude, Gemini, 구글 AI 개요, 네이버 AI 브리핑, 네이버 AI탭)가 각자 뽑은 상위 3위, 모두 합쳐 18칸 중 GenRank.com 주간 순위 1~3위 브랜드가 차지한 칸 수를 백분율로 나타냅니다.
+          <div class="formula">합의 지수 = (18칸 중 GenRank 1~3위가 들어간 칸 수) ÷ 18 × 100<br>
+          75 이상 → <b>사실상 만장일치</b> · 50~74 → <b>대체로 합의</b> · 50 미만 → <b>의견 분열</b></div>
+        </li>
+        <li><strong>AI별 1순위</strong> — 한 AI가 최근 4주 동안 받은 답에서 가장 많이 언급한 브랜드입니다. 6곳이 각자 누구를 미는지 나란히 봅니다.</li>
+        <li><strong>브랜드별 합의 배지</strong> — 그 브랜드가 6개 AI 각각의 ‘상위 3위’에 <em>몇 곳</em> 올랐는지 셉니다. 6/6이면 ‘만장일치’, 5/6 ‘강한 합의’, 3~4/6 ‘엇갈림’, 2곳 이하면 ‘소수 추천’입니다.</li>
+        <li><strong>글로벌 AI vs 한국 AI 격차</strong> — 각 AI가 상위 15개 브랜드를 언급한 횟수 중 그 브랜드가 차지한 몫(점유율 %)을 글로벌 4곳(ChatGPT·Claude·Gemini·구글 AI 개요)과 한국 2곳(네이버 AI 브리핑·네이버 AI탭)에서 각각 평균 내어 뺀 값입니다. +면 글로벌 AI가, −면 한국 AI가 상대적으로 더 자주 꺼낸다는 뜻입니다. 네이버 AI는 답변마다 언급하는 브랜드 수가 달라서 단순 횟수가 아닌 점유율로 비교합니다.
+          <div class="formula">격차(%p) = 글로벌 4곳 평균 점유율 − 한국 2곳 평균 점유율 · ±5%p 이상이면 ‘쏠림’, 그 안이면 ‘비슷’</div>
+        </li>
+        <li><strong>주차별 순위 변화</strong> — GenRank.com 주간 순위를 지난 측정 주와 비교한 ▲▼, 그리고 방법론이 같은 최근 주차의 순위 흐름입니다. 방법론 주 버전이 바뀌면(예: 4.x → 7.x) 점을 잇지 않습니다.</li>
+      </ul>
+
+      <h2>숫자는 어디서 오나 (GenRank.com API v2)</h2>
+      <p>화면의 모든 순위·언급 수치는 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com</a>이 공개한 API v2의 한국어 지수 응답에서 나옵니다. 이 사이트는 미리 받아 둔 응답으로 만들며, 방문자의 브라우저는 API 키 없이 정적 JSON만 읽습니다.</p>
+      <table>
+        <thead><tr><th>화면</th><th>API (v2)</th></tr></thead>
+        <tbody>
+          <tr><td>측정 주 확인</td><td><code>GET /runs?language=ko</code></td></tr>
+          <tr><td>AI 서비스 6곳과 가중치</td><td><code>GET /models?language=ko</code></td></tr>
+          <tr><td>카테고리 목록</td><td><code>GET /categories?language=ko</code></td></tr>
+          <tr><td>주간 순위·지난주 순위(▲▼)</td><td><code>GET /categories/{key}/rankings?language=ko</code></td></tr>
+          <tr><td>AI별 언급 횟수·답변 수</td><td><code>GET /categories/{key}/matrix?language=ko</code></td></tr>
+          <tr><td>주차별 순위 흐름</td><td><code>GET /categories/{key}/history?language=ko</code></td></tr>
+          <tr><td>AI에게 물은 질문</td><td><code>GET /categories/{key}/questions?language=ko</code></td></tr>
+          <tr><td>AI가 인용한 출처</td><td><code>GET /categories/{key}/citations?language=ko</code></td></tr>
+        </tbody>
+      </table>
+      <p>이번 화면의 측정 주는 <b data-week></b>, 방법론 버전은 <b data-methodology></b>, 데이터 생성 시각은 <b data-generated></b>입니다.</p>
+
+      <h2>얼마나 자주 바뀌나 · API 한도는 어떻게 지키나</h2>
+      <ul>
+        <li>GenRank.com 한국 지수는 매주 일요일 00:00(KST)에 새 측정 주가 시작되고, 그 주의 실행이 <code>completed</code>가 되면 숫자가 확정됩니다.</li>
+        <li>PickByGenRank는 <strong>매주 월요일 오전(KST)</strong> GitHub Actions가 <code>scripts/build_data.py</code>를 돌려 응답을 다시 받아 옵니다. 평소 방문자는 API를 호출하지 않습니다.</li>
+        <li>빌드 스크립트는 응답을 디스크에 캐시하고 <code>ETag</code>(<code>If-None-Match</code>)로 재검증하며, 응답 헤더의 남은 한도를 보고 한도에 가까워지면 쉬었다가 요청합니다. 하루 1,000회·분당 30회 한도 안에서 60개 카테고리(약 300회)를 채웁니다.</li>
+        <li>API 키는 GitHub Actions 비밀값(<code>GENRANK_API_KEY</code>)으로만 넣으며, 코드·저장소·화면 어디에도 키가 없습니다.</li>
+      </ul>
+
+      <h2>이렇게 읽지 마세요 (한계)</h2>
+      <ul>
+        <li><strong>AI 추천 순위는 판매량·품질 순위가 아닙니다.</strong> 6개 AI가 같은 질문을 반복해 받은 답에서 브랜드가 나온 횟수를 센 것입니다.</li>
+        <li>AI별 언급률과 점유율은 <strong>최근 4주 창</strong>(API의 <code>matrix</code> 기본 창) 기준이고, 카테고리마다 <strong>상위 15개 브랜드</strong>만 들어 있습니다. 1~15위 밖의 브랜드가 다른 AI에서 자주 나올 수 있습니다.</li>
+        <li>카테고리에 따라 최근 4주 동안 AI 한 곳이 받은 답이 10개 안팎으로 적을 수 있습니다. 이런 곳에는 <b>‘표본 적음’</b> 표시가 붙고, 1순위가 쉽게 흔들립니다(예: 한식·양식·일식·중식당).</li>
+        <li>네이버 AI(브리핑·AI탭)가 상위 15개 브랜드를 한 번도 언급하지 않은 경우가 있습니다. 그때는 ‘언급 없음’으로 표시하며, 0을 순위로 바꾸지 않습니다.</li>
+        <li>지난주와 비교하는 ▲▼는 GenRank.com이 알려 주는 직전 측정 주의 같은 방법론 순위 기준입니다.</li>
+        <li>PickByGenRank는 GenRank.com이 만든 공식 화면이 아니라, 공개 API v2를 사용해 만든 참가 작품입니다.</li>
+      </ul>
+
+      <h2>만든 것 · 쓴 도구</h2>
+      <ul>
+        <li>기획·구현: PickByGenRank 팀(개인 참가, GenRank.com 개발·영상 공모전 2027 개발 트랙 참가 번호 0043).</li>
+        <li>화면: 순수 HTML·CSS·JavaScript. 빌드: Python 3 표준 라이브러리(<code>scripts/genrank_api.py</code>, <code>scripts/metrics.py</code>, <code>scripts/build_data.py</code>). 배포: GitHub Pages, 데이터 갱신: GitHub Actions.</li>
+        <li>서체: <a href="https://github.com/orioncactus/pretendard" target="_blank" rel="noopener">Pretendard</a>(SIL Open Font License) — jsDelivr CDN. 외부 이미지·추적 스크립트는 쓰지 않습니다.</li>
+        <li>AI 코딩 도구를 사용해 만들었습니다. 데이터 출처: <strong>GenRank.com</strong>.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site">
+    <div class="inner">
+      <p><strong>출처: GenRank.com</strong> · 측정 주 <span data-week></span> · 데이터 생성 <span data-generated></span></p>
+      <p>화면의 모든 순위·언급 수치는 GenRank.com API v2 응답에서 나옵니다. AI 추천 순위는 판매량이나 품질 순위가 아닙니다.</p>
+      <p class="links"><a href="index.html">홈</a><a href="about.html">읽는 법 · 데이터 출처</a><a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com ↗</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script>
+    (function () {
+      if (!window.PBG) return;
+      window.PBG.fetchJSON("data/meta.json").then(window.PBG.fillChrome).catch(function () {
+        document.querySelectorAll("[data-week]").forEach(function (el) { el.textContent = "측정 주 —"; });
+      });
+    })();
+  </script>
+</body>
+</html>

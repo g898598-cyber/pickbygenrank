@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PickByGenRank — AI 6인 합의 판독기</title>
+  <meta name="description" content="외식·교육·장난감·육아·여행·생활 서비스를 고를 때, ChatGPT·Claude·Gemini·구글 AI 개요·네이버 AI 두 곳, 6개 AI의 추천이 만장일치인지 갈리는지 판독해 드립니다. 데이터 출처: GenRank.com">
+  <meta name="theme-color" content="#f4f0e6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317453d'/%3E%3Ctext x='32' y='45' font-size='38' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='%23fffdf8'%3E6%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="sr-only" href="#results">판독 결과로 건너뛰기</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="PickByGenRank 홈">
+        <span class="brand-mark" aria-hidden="true">6</span>
+        <span>PickByGenRank<small>AI 6인 합의 판독기</small></span>
+      </a>
+      <nav aria-label="안내">
+        <a href="about.html">읽는 법</a>
+        <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <div class="weekstrip">
+      <span data-week>측정 주 불러오는 중…</span>
+      <span class="src">출처: GenRank.com</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">AI 6인 합의 판독기</p>
+      <h1 id="hero-title">6개 AI가 같은 걸 추천했는지,<br><em>먼저 판독</em>해 드립니다.</h1>
+      <p class="lede">
+        외식·교육·장난감·육아·여행·생활 서비스를 고를 때, ChatGPT·Claude·Gemini·구글 AI 개요·네이버 AI 두 곳에
+        <strong>같은 질문을 물어본 결과</strong>를 비교합니다. 6곳이 한목소리로 미는 브랜드인지, AI마다 갈리는지 먼저 보고 고르세요.
+      </p>
+      <div class="search" id="searchBox">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <label class="sr-only" for="q">카테고리나 브랜드 검색</label>
+        <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="카테고리나 브랜드 검색 (예: 장난감, 영어학원, 레고)" aria-describedby="resultInfo">
+        <button class="clear-btn" id="clearQ" type="button" aria-label="검색어 지우기">✕</button>
+      </div>
+      <ul class="suggest" aria-label="이런 검색어로 찾아보세요">
+        <li><button type="button" data-suggest="장난감">장난감</button></li>
+        <li><button type="button" data-suggest="영어학원">영어학원</button></li>
+        <li><button type="button" data-suggest="유모차">유모차</button></li>
+        <li><button type="button" data-suggest="레고">레고</button></li>
+        <li><button type="button" data-suggest="외식">외식</button></li>
+      </ul>
+    </section>
+
+    <section class="summary" id="summary" aria-label="이번 주 판독 요약"></section>
+
+    <nav class="tabs" id="domainTabs" role="tablist" aria-label="주제 고르기"></nav>
+
+    <div class="filters">
+      <div id="filterChips" role="group" aria-label="판정으로 거르기" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      <label class="sr-only" for="sort">정렬</label>
+      <select id="sort" class="sort" aria-label="정렬">
+        <option value="curated">주제별 순서</option>
+        <option value="split">의견 갈린 순</option>
+        <option value="unanimous">만장일치 순</option>
+        <option value="moving">순위 변동 순</option>
+      </select>
+      <span class="count" id="resultInfo" aria-live="polite"></span>
+    </div>
+
+    <section id="results" aria-label="판독 결과 목록">
+      <div class="cards" id="cards" aria-busy="true">
+        <div class="skeleton sk-card"></div>
+        <div class="skeleton sk-card"></div>
+        <div class="skeleton sk-card"></div>
+        <div class="skeleton sk-card"></div>
+        <div class="skeleton sk-card"></div>
+        <div class="skeleton sk-card"></div>
+      </div>
+      <noscript>
+        <div class="notice"><strong>자바스크립트가 꺼져 있어 결과를 그릴 수 없습니다.</strong>
+        판독 데이터는 <code>data/index.json</code>에 있고, 브라우저에서 JavaScript를 켜면 화면이 열립니다.</div>
+      </noscript>
+    </section>
+
+    <section class="panel" aria-labelledby="how-title" style="margin-top:26px">
+      <h2 id="how-title">이 화면, 이렇게 읽습니다</h2>
+      <p class="desc">숫자는 모두 GenRank.com API v2 응답에서 나오며, 매주 월요일 새 측정 주에 맞춰 갱신됩니다.</p>
+      <ul class="q-list" style="gap:10px">
+        <li><span><b>합의 지수</b> — 6개 AI가 각자 뽑은 상위 3위(총 18칸) 중 GenRank 주간 1~3위 브랜드가 차지한 칸 수입니다. 75 이상이면 ‘사실상 만장일치’, 50 미만이면 ‘의견 분열’입니다.<span class="meta">6개 AI = ChatGPT · Claude · Gemini · 구글 AI 개요 · 네이버 AI 브리핑 · 네이버 AI탭</span></span></li>
+        <li><span><b>글로벌 AI vs 한국 AI</b> — 글로벌 4곳과 네이버 2곳이 각각 언급한 상위 15개 브랜드 중 이 브랜드가 차지한 몫(%p)의 차이입니다. +면 글로벌 AI가 더 자주 꺼내고, −면 한국 AI가 더 자주 꺼냅니다.</span></li>
+        <li><span><b>순위 변화</b> — 지난 측정 주(일요일 시작) 대비 GenRank 주간 순위에서 몇 계단 올랐는지(▲) 내렸는지(▼)입니다.</span></li>
+      </ul>
+      <p class="hint" style="margin-top:10px">AI가 추천한 순위는 판매량이나 품질 순위가 아닙니다. 자세한 정의와 한계는 <a href="about.html">읽는 법</a>에 있습니다.</p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="inner">
+      <p><strong>출처: GenRank.com</strong> · 측정 주 <span data-week></span> · 데이터 생성 <span data-generated></span></p>
+      <p>화면의 모든 순위·언급 수치는 GenRank.com API v2 응답에서 나옵니다. AI 추천 순위는 판매량이나 품질 순위가 아닙니다.</p>
+      <p class="links"><a href="index.html">홈</a><a href="about.html">읽는 법 · 데이터 출처</a><a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener">GenRank.com ↗</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/home.js"></script>
+</body>
+</html>
