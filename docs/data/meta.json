@@ -1,0 +1,69 @@
+{
+ "service": "PickByGenRank",
+ "source": "GenRank.com",
+ "sourceUrl": "https://www.genrank.com/ko-kr",
+ "language": "ko",
+ "weekStart": "2026-12-20",
+ "previousWeek": "2026-12-13",
+ "methodologyVersion": "7.2",
+ "runCompletedAt": "2026-12-19T16:32:51.590323+00:00",
+ "generatedAt": "2026-12-21T08:17:40+09:00",
+ "categoriesTotal": 622,
+ "categoriesCovered": 60,
+ "surfaces": [
+  {
+   "model_id": "openai/gpt-6-luna",
+   "label": "ChatGPT",
+   "short": "GPT",
+   "model": "GPT-6 Luna",
+   "weight": 0.25,
+   "group": "global",
+   "color": "#10A37F"
+  },
+  {
+   "model_id": "serpapi/naver-ai-overview",
+   "label": "네이버 AI 브리핑",
+   "short": "네이버 브리핑",
+   "model": "Naver AI Briefing",
+   "weight": 0.23,
+   "group": "korean",
+   "color": "#03C75A"
+  },
+  {
+   "model_id": "anthropic/claude-haiku-5.5",
+   "label": "Claude",
+   "short": "Claude",
+   "model": "Claude Haiku 5.5",
+   "weight": 0.19,
+   "group": "global",
+   "color": "#D97757"
+  },
+  {
+   "model_id": "google/gemini-3.5-flash-lite",
+   "label": "Gemini",
+   "short": "Gemini",
+   "model": "Gemini 3.5 Flash-Lite",
+   "weight": 0.16,
+   "group": "global",
+   "color": "#4285F4"
+  },
+  {
+   "model_id": "serpapi/google-ai-overview",
+   "label": "구글 AI 개요",
+   "short": "구글 AI",
+   "model": "Google AI Overviews",
+   "weight": 0.09,
+   "group": "global",
+   "color": "#EA4335"
+  },
+  {
+   "model_id": "serpapi/naver-ai-mode",
+   "label": "네이버 AI탭",
+   "short": "네이버 AI탭",
+   "model": "Naver AI Tab",
+   "weight": 0.08,
+   "group": "korean",
+   "color": "#7C3AED"
+  }
+ ]
+}
