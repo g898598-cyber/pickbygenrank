@@ -126,7 +126,7 @@ class TestBuiltData(unittest.TestCase):
 
 class TestBuildGuard(unittest.TestCase):
     def _run(self, env_extra):
-        env = {k: v for k, v in os.environ.items() if k != "GENRANK_API_KEY"}
+        env = {k: v for k, v in os.environ.items() if k not in ("GENRANK_API_KEY", "GITHUB_ACTIONS")}
         env.update(env_extra)
         return subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "build_data.py"), "--fetch-only"],
