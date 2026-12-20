@@ -1,0 +1,276 @@
+{
+ "domains": [
+  {
+   "id": "food",
+   "name": "외식",
+   "emoji": "🍚"
+  },
+  {
+   "id": "education",
+   "name": "교육",
+   "emoji": "📚"
+  },
+  {
+   "id": "toys",
+   "name": "장난감",
+   "emoji": "🧸"
+  },
+  {
+   "id": "baby",
+   "name": "육아",
+   "emoji": "🍼"
+  },
+  {
+   "id": "travel",
+   "name": "여행",
+   "emoji": "🧳"
+  },
+  {
+   "id": "living",
+   "name": "생활",
+   "emoji": "🏠"
+  }
+ ],
+ "categories": [
+  {
+   "key": "services-restaurant-brands",
+   "domain": "food"
+  },
+  {
+   "key": "places-cafes",
+   "domain": "food"
+  },
+  {
+   "key": "services-food",
+   "domain": "food"
+  },
+  {
+   "key": "places-dining-korean",
+   "domain": "food"
+  },
+  {
+   "key": "places-dining-western",
+   "domain": "food"
+  },
+  {
+   "key": "places-dining-japanese",
+   "domain": "food"
+  },
+  {
+   "key": "places-dining-chinese",
+   "domain": "food"
+  },
+  {
+   "key": "services-education-english",
+   "domain": "education"
+  },
+  {
+   "key": "services-education-math",
+   "domain": "education"
+  },
+  {
+   "key": "services-education-home-learning",
+   "domain": "education"
+  },
+  {
+   "key": "services-education-online",
+   "domain": "education"
+  },
+  {
+   "key": "services-education-coding",
+   "domain": "education"
+  },
+  {
+   "key": "services-education-art",
+   "domain": "education"
+  },
+  {
+   "key": "services-education-music",
+   "domain": "education"
+  },
+  {
+   "key": "services-education-tutoring",
+   "domain": "education"
+  },
+  {
+   "key": "services-education-test-prep",
+   "domain": "education"
+  },
+  {
+   "key": "services-education-language",
+   "domain": "education"
+  },
+  {
+   "key": "products-baby-toys",
+   "domain": "toys"
+  },
+  {
+   "key": "products-baby-educational-toys",
+   "domain": "toys"
+  },
+  {
+   "key": "products-baby-boardgames",
+   "domain": "toys"
+  },
+  {
+   "key": "products-baby-dolls",
+   "domain": "toys"
+  },
+  {
+   "key": "products-baby-strollers",
+   "domain": "baby"
+  },
+  {
+   "key": "products-baby-feeding",
+   "domain": "baby"
+  },
+  {
+   "key": "products-baby-diapering",
+   "domain": "baby"
+  },
+  {
+   "key": "products-baby-formula",
+   "domain": "baby"
+  },
+  {
+   "key": "products-baby-food",
+   "domain": "baby"
+  },
+  {
+   "key": "products-baby-nursery",
+   "domain": "baby"
+  },
+  {
+   "key": "products-baby-safety",
+   "domain": "baby"
+  },
+  {
+   "key": "products-baby-clothing",
+   "domain": "baby"
+  },
+  {
+   "key": "places-travel-attractions",
+   "domain": "travel"
+  },
+  {
+   "key": "places-travel-beaches",
+   "domain": "travel"
+  },
+  {
+   "key": "places-travel-mountains",
+   "domain": "travel"
+  },
+  {
+   "key": "places-travel-parks",
+   "domain": "travel"
+  },
+  {
+   "key": "places-travel-islands",
+   "domain": "travel"
+  },
+  {
+   "key": "places-travel-countries",
+   "domain": "travel"
+  },
+  {
+   "key": "places-accommodations",
+   "domain": "travel"
+  },
+  {
+   "key": "services-travel-booking",
+   "domain": "travel"
+  },
+  {
+   "key": "services-travel-airlines",
+   "domain": "travel"
+  },
+  {
+   "key": "services-travel-car-rental",
+   "domain": "travel"
+  },
+  {
+   "key": "services-home-cleaning",
+   "domain": "living"
+  },
+  {
+   "key": "services-home-appliance-repair",
+   "domain": "living"
+  },
+  {
+   "key": "services-home-laundry",
+   "domain": "living"
+  },
+  {
+   "key": "services-home-security",
+   "domain": "living"
+  },
+  {
+   "key": "services-home-pest-control",
+   "domain": "living"
+  },
+  {
+   "key": "services-home-remodeling",
+   "domain": "living"
+  },
+  {
+   "key": "services-home-hvac",
+   "domain": "living"
+  },
+  {
+   "key": "services-care-childcare",
+   "domain": "living"
+  },
+  {
+   "key": "services-care-postpartum",
+   "domain": "living"
+  },
+  {
+   "key": "services-care-babysitting",
+   "domain": "living"
+  },
+  {
+   "key": "services-care-senior",
+   "domain": "living"
+  },
+  {
+   "key": "services-pets-vets",
+   "domain": "living"
+  },
+  {
+   "key": "services-pets-grooming",
+   "domain": "living"
+  },
+  {
+   "key": "services-pets-boarding",
+   "domain": "living"
+  },
+  {
+   "key": "products-home-vacuums",
+   "domain": "living"
+  },
+  {
+   "key": "products-home-mattresses",
+   "domain": "living"
+  },
+  {
+   "key": "products-home-air",
+   "domain": "living"
+  },
+  {
+   "key": "services-fitness-yoga",
+   "domain": "living"
+  },
+  {
+   "key": "services-fitness-martial-arts",
+   "domain": "living"
+  },
+  {
+   "key": "services-subscription",
+   "domain": "living"
+  },
+  {
+   "key": "services-rental",
+   "domain": "living"
+  }
+ ]
+}

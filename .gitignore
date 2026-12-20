@@ -1,0 +1,9 @@
+# API 응답 캐시 (키가 아니라 응답을 담지만 저장소에 올리지 않습니다)
+.cache/
+# 개발용 도구·조사 스크립트
+.devtools/
+explore/
+# Python
+__pycache__/
+*.pyc
+.DS_Store
